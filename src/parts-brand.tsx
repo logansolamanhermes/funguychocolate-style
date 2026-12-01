@@ -150,7 +150,7 @@ export function BrandProductStack() {
               key={s.handle}
               style={{
                 display: "grid",
-                gridTemplateColumns: "4px 1fr auto",
+                gridTemplateColumns: "4px minmax(0,1fr) auto",
                 gap: 14,
                 alignItems: "center",
                 border: "1px solid var(--rule-light)",
@@ -160,14 +160,14 @@ export function BrandProductStack() {
               }}
             >
               <span style={{ background: s.field, alignSelf: "stretch" }} aria-hidden="true" />
-              <div style={{ padding: "11px 0" }}>
+              <div style={{ padding: "11px 0", minWidth: 0 }}>
                 <p className="fgc-eyebrow" style={{ margin: "0 0 3px" }}>{s.ritual}</p>
                 <p style={{ fontFamily: "var(--font-display)", fontSize: 21, margin: 0, lineHeight: 1.15 }}>{s.name}</p>
                 <p style={{ font: "400 11px/1.4 var(--font-body)", color: "var(--muted)", margin: "3px 0 0" }}>{s.ritualNote}</p>
               </div>
-              <div style={{ paddingRight: 14, textAlign: "right" }}>
-                <p className="fgc-data" style={{ fontSize: 10, margin: 0, color: "var(--muted)" }}>{s.species}</p>
-                <p className="fgc-data" style={{ fontSize: 10, margin: 0, color: "var(--muted)" }}>{s.field}</p>
+              <div style={{ paddingRight: 14, textAlign: "right", minWidth: 118 }}>
+                <p className="fgc-data" style={{ fontSize: 10, margin: 0, color: "var(--muted)", whiteSpace: "nowrap" }}>{s.species}</p>
+                <p className="fgc-data" style={{ fontSize: 10, margin: 0, color: "var(--muted)", whiteSpace: "nowrap" }}>{s.field}</p>
               </div>
             </div>
           ))}
