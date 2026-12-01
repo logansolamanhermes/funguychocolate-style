@@ -25,15 +25,15 @@ export const SUB_CENTS = Math.round((BASE_CENTS * (100 - SUB_DISCOUNT_PCT)) / 10
 
 export const SKUS: Sku[] = [
   { handle: "the-brain-booster", name: "Brain Booster", species: "LION'S MANE", ritual: "The Deep Work Dose", field: "#171614",
-    ritualNote: "For the hours that need a wide horizon.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 90 },
+    ritualNote: "For the hours that need a wide horizon.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
   { handle: "energy-spark-cordyceps", name: "Energy Spark", species: "CORDYCEPS", ritual: "The Long Haul Dose", field: "#3A2119",
-    ritualNote: "For the walk that turns into a hike.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 90 },
+    ritualNote: "For the walk that turns into a hike.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
   { handle: "body-guard-chaga", name: "Body Guard", species: "CHAGA", field: "#1E3328", ritual: "The Daily Armour Dose",
-    ritualNote: "For the ordinary Tuesday that has to hold.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 90 },
+    ritualNote: "For the ordinary Tuesday that has to hold.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
   { handle: "chill-shield-reishi", name: "Chill Shield", species: "REISHI", field: "#6B3A22", ritual: "The Slow Evening Dose",
-    ritualNote: "For the hour after the laptop closes.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 90 },
+    ritualNote: "For the hour after the laptop closes.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
   { handle: "lady-glow-bamboo-fungus", name: "Lady Glow", species: "BAMBOO FUNGUS", field: "#4A2E28", ritual: "The Sunday Reset Dose",
-    ritualNote: "For the morning you give yourself.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 90 },
+    ritualNote: "For the morning you give yourself.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
 ];
 
 export const FLIGHT_CENTS = BASE_CENTS * 5;

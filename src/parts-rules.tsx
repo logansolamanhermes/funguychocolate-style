@@ -22,7 +22,7 @@ export function CopyRules() {
         </Block>
         <Block title="Banned">
           <ul>
-            <li>Outcomes: <i>boost, focus, immunity, calm, detox, nootropic</i>.</li>
+            <li>Outcomes: <i>boost, focus, immunity, calm, detox, nootropic</i> — <b>as a claim about a body</b>. The product <i>names</i> (Brain Booster, Energy Spark) are brand assets and stay; a sentence saying a bar boosts focus is what is banned. Name vs claim, not word vs word.</li>
             <li>Superlatives without a comparator: <i>best, strongest, purest, clinically</i>.</li>
             <li>Controlled-substance vocabulary — even inside a denial. The denial has its own sentence.</li>
             <li>Invented numbers. If it is not a metafield it does not appear.</li>

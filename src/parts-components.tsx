@@ -324,7 +324,7 @@ export function TableDemo() {
             <tr><td>Fruiting-body extract</td><td><code>2,000 mg</code></td><td>metafield <code>fgc.extract_mg</code></td></tr>
             <tr><td>Extraction ratio</td><td><code>8:1</code></td><td>metafield <code>fgc.extraction_ratio</code></td></tr>
             <tr><td>Squares</td><td><code>10</code></td><td>metafield <code>fgc.squares_per_bar</code></td></tr>
-            <tr><td>Net weight</td><td><code>90 g</code></td><td>metafield <code>fgc.net_weight_g</code></td></tr>
+            <tr><td>Net weight</td><td><code>100 g</code></td><td>metafield <code>fgc.net_weight_g</code></td></tr>
             <tr><td>Added caffeine</td><td><code>0 mg</code></td><td>recipe</td></tr>
           </tbody>
         </table>
