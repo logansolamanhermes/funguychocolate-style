@@ -246,7 +246,21 @@
     border-bottom: 1px solid var(--ds-line); margin-bottom: 6px;
   }
   .ds-headlinks { display: none; }
-  .ds-search { width: auto; flex: 1; }
+  .ds-search { width: auto; flex: 1 1 auto; min-width: 0; }
+}
+
+/* The header must never be the thing that overflows a phone. Below 620px the brand keeps only
+   the mark, the search takes the remaining row, and the repo link drops — three regions that
+   each shrink before anything is clipped. */
+@media (max-width: 620px) {
+  .ds-head { gap: 10px; height: 54px; padding: 0 12px; }
+  .ds-brand span:last-child { display: none; }
+  .ds-brand { flex: none; }
+  .ds-search { flex: 1 1 auto; min-width: 0; width: auto; }
+  .ds-kbd, .ds-iconlink { display: none; }
+  .ds-body { padding: 0 12px; }
+  .ds-side { position: static; }
+  .ds-title { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ds * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

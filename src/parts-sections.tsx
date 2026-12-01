@@ -40,10 +40,13 @@ export function HeaderSection() {
   return (
     <>
       <Demo label="Header" note="logo left-of-centre, nav, utilities" surface="parchment">
-        <div className="fgc-header" style={{ position: "relative" }}>
+        <div className="fgc-header" style={{ position: "relative", overflowX: "auto" }}>
           <div className="fgc-wrap fgc-header__inner">
             <nav className="fgc-nav" aria-label="Main">
-              <ul className="fgc-nav__list" style={{ position: "static", display: "flex", flexDirection: "row", background: "none", border: 0, padding: 0, gap: 22 }}>
+              <ul
+                className="fgc-nav__list"
+                style={{ position: "static", display: "flex", flexDirection: "row", background: "none", border: 0, padding: 0, gap: 22, flexWrap: "nowrap", overflowX: "auto", minWidth: 0 }}
+              >
                 <li className="fgc-nav__item">
                   <button className="fgc-nav__trigger" type="button" aria-expanded={false}>
                     <span>Shop</span>

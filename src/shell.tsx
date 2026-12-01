@@ -166,7 +166,7 @@ export function DocsShell({
                 }
               }
             }}
-            placeholder="Search the system — try “radius”, “price”, “press”"
+            placeholder="Search tokens, components, rules"
             aria-label="Search the design system"
             aria-expanded={Boolean(q.trim())}
           />
