@@ -9,31 +9,42 @@ import { Block, Demo, Grid2 } from "./shell";
 import { Icon, Roundel } from "./components/ui";
 import { SKUS } from "./data";
 
-const COLOURS: { name: string; token: string; value: string; role: string }[] = [
-  { name: "Cacao Obsidian", token: "--obsidian", value: "#161311", role: "Primary ink; the dominant dark field" },
-  { name: "Champagne Gold", token: "--gold", value: "#D4AF6A", role: "Linework, eyebrow caps, primary CTA" },
-  { name: "Champagne Cream", token: "--cream", value: "#EDE2C2", role: "The frame — borders on dark surfaces" },
-  { name: "Parchment", token: "--parchment", value: "#F2ECE1", role: "Page background" },
-  { name: "Bronze", token: "--bronze", value: "#8C6239", role: "Secondary accent, hover, rules" },
-  { name: "Muted", token: "--muted", value: "#6B6257", role: "Secondary copy, captions, metadata" },
-  { name: "Cobalt", token: "--cobalt", value: "#1B4DFF", role: "Verification / temperature states only" },
+const COLOURS: { name: string; token: string; value: string; role: string; group: string }[] = [
+  { name: "Cacao Obsidian", token: "--obsidian", value: "#161311", role: "Primary ink; the dominant dark field", group: "Brand" },
+  { name: "Champagne Gold", token: "--gold", value: "#D4AF6A", role: "Linework, eyebrow caps, primary CTA", group: "Brand" },
+  { name: "Champagne Cream", token: "--cream", value: "#EDE2C2", role: "The frame — borders on dark surfaces", group: "Brand" },
+  { name: "Parchment", token: "--parchment", value: "#F2ECE1", role: "Page background", group: "Brand" },
+  { name: "Bronze", token: "--bronze", value: "#8C6239", role: "Secondary accent, hover, rules", group: "Brand" },
+  { name: "Muted", token: "--muted", value: "#6B6257", role: "Secondary copy, captions, metadata", group: "Brand" },
+  { name: "Cobalt", token: "--cobalt", value: "#1B4DFF", role: "Verification only — never a brand colour", group: "Reserved" },
 ];
 
 export function FoundationTokens() {
   return (
     <>
       <Demo label="Colour tokens" note="var(--token) — never the hex" surface="white">
-        <div className="ds-swatches">
-          {COLOURS.map((c) => (
-            <div className="ds-swatch" key={c.token}>
-              <div className="ds-swatch-chip" style={{ background: `var(${c.token})` }} />
-              <div className="ds-swatch-meta">
-                <span className="ds-swatch-name">{c.name}</span>
-                <span className="ds-swatch-value">{c.token} · {c.value}</span>
-              </div>
+        {["Brand", "Reserved"].map((g) => (
+          <div key={g} style={{ marginBottom: g === "Brand" ? 14 : 0 }}>
+            <p className="fgc-eyebrow" style={{ margin: "0 0 8px" }}>{g}</p>
+            <div className="ds-swatches">
+              {COLOURS.filter((c) => c.group === g).map((c) => (
+                <div className="ds-swatch" key={c.token}>
+                  <div className="ds-swatch-chip" style={{ background: `var(${c.token})` }}>
+                    {g === "Reserved" && (
+                      <span className="ds-swatch-flag">verification only</span>
+                    )}
+                  </div>
+                  <div className="ds-swatch-meta">
+                    <span className="ds-swatch-name">{c.name}</span>
+                    <span className="ds-swatch-value">{c.token}</span>
+                    <span className="ds-swatch-value">{c.value}</span>
+                    <span className="ds-swatch-role">{c.role}</span>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
         <p style={{ font: "400 12px/1.6 var(--font-body)", color: "var(--muted)", margin: "12px 0 0" }}>
           Each SKU also carries its own field colour, read from the <code className="ds-inline-code">fgc.field_color</code>{" "}
           metafield and applied as <code className="ds-inline-code">--sku-field</code>. The five fields:

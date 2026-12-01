@@ -209,10 +209,21 @@
 /* swatches */
 .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 .ds-swatch { border: 1px solid var(--ds-line); border-radius: var(--fgc-radius); overflow: hidden; background: #fff; }
-.ds-swatch-chip { height: 62px; }
-.ds-swatch-meta { padding: 7px 9px; display: grid; gap: 2px; }
+.ds-swatch-chip { height: 62px; position: relative; border-bottom: 1px solid var(--ds-line-soft); }
+/* the parchment swatch is nearly the page colour — an inset hairline keeps the chip readable */
+.ds-swatch-chip::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(22,19,17,.06); }
+.ds-swatch-flag {
+  position: absolute; left: 6px; bottom: 6px; padding: 2px 5px;
+  background: rgba(255,255,255,.92); border: 1px solid var(--ds-line);
+  font: 600 8.5px/1.2 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--obsidian);
+}
+.ds-swatch-meta { padding: 7px 9px 9px; display: grid; gap: 2px; align-content: start; }
 .ds-swatch-name { font: 600 10.5px/1.3 var(--font-body); letter-spacing: 0.04em; }
-.ds-swatch-value { font: 500 10px/1.3 var(--font-data); color: var(--muted); text-transform: uppercase; }
+.ds-swatch-value { font: 500 10px/1.3 var(--font-data); color: var(--muted); }
+.ds-swatch-role { font: 400 10px/1.4 var(--font-body); color: var(--muted); margin-top: 2px; }
+/* equal-height cards so a wrapping caption cannot leave a jagged row */
+.ds-swatches { align-items: stretch; }
+.ds-swatch { display: flex; flex-direction: column; }
 
 /* ------------------------------------------------------------------ toc */
 .ds-toc { position: sticky; top: 58px; align-self: start; max-height: calc(100vh - 58px);
