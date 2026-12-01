@@ -59,16 +59,19 @@ export function CopyRules() {
 }
 
 export function SystemRules() {
-  const rows = [
+  /* Rows are data, not HTML strings. Building a <code> chip from a string meant either raw tags
+     leaking to the page (they did) or an escaping bug. Explicit nodes cannot be wrong. */
+  type Cell = string | React.ReactNode;
+  const rows: [string, Cell, string][] = [
     ["Nothing hardcoded", "Every string, price, colour, radius and logo is a setting or a metafield.", "A hardcoded value is a value the merchant cannot change."],
-    ["No leaked tokens", "A <code>[token]</code> that reaches the DOM is a bug, not a placeholder.", "We shipped <code>[sub_price]</code> to production once."],
-    ["2px radius", "<code>var(--fgc-radius)</code>, circles excepted.", "The box is a rectangle."],
+    ["No leaked tokens", <>A <Code>[token]</Code> that reaches the DOM is a bug, not a placeholder.</>, <>We shipped <Code>[sub_price]</Code> to production once.</>],
+    ["2px radius", <><Code>var(--fgc-radius)</Code>, circles excepted.</>, "The box is a rectangle."],
     ["No gradients", "The only loop is the button glint, on hover/focus.", "Foil catches light; a page does not."],
-    ["One h1", "The page's subject, once.", "Screen-reader navigation depends on it."],
-    ["Prices from data", "Through <code>fgc-money</code>; never a literal in markup.", "A typed price cannot follow a selling plan."],
-    ["Every image has srcset", "Widths and sizes on every <code>image_tag</code>.", "A 1200px photo in a 300px card costs 8× the bytes."],
-    ["Labels, not placeholders", "A real <code>&lt;label for&gt;</code> on every field.", "A placeholder vanishes the moment you type."],
-    ["Reduce motion respected", "Every transition is off under <code>prefers-reduced-motion</code>.", "Motion is not ours to impose."],
+    ["One h1", <>The page&rsquo;s subject, once.</>, "Screen-reader navigation depends on it."],
+    ["Prices from data", <>Through <Code>fgc-money</Code>; never a literal in markup.</>, "A typed price cannot follow a selling plan."],
+    ["Every image has srcset", <>Widths and sizes on every <Code>image_tag</Code>.</>, "A 1200px photo in a 300px card costs 8× the bytes."],
+    ["Labels, not placeholders", <>A real <Code>&lt;label for&gt;</Code> on every field.</>, "A placeholder vanishes the moment you type."],
+    ["Reduce motion respected", <>Every transition is off under <Code>prefers-reduced-motion</Code>.</>, "Motion is not ours to impose."],
     ["Verified copy", "No claim ships without the approved wording.", "A claim is a legal liability, not a tone choice."],
   ];
   return (
@@ -76,13 +79,18 @@ export function SystemRules() {
       <table className="ds-table">
         <thead><tr><th>Rule</th><th>What it means</th><th>Why it exists</th></tr></thead>
         <tbody>
-          {rows.map(([a, b, c]) => (
-            <tr key={a}><td><b>{a}</b></td><td dangerouslySetInnerHTML={{ __html: b }} /><td>{c}</td></tr>
+          {rows.map(([a, b, c], i) => (
+            <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>
           ))}
         </tbody>
       </table>
     </>
   );
+}
+
+/** One chip, one place. Everything that renders inline code goes through this. */
+export function Code({ children }: { children: React.ReactNode }) {
+  return <code className="ds-inline-code">{children}</code>;
 }
 
 export function AccessibilityRules() {

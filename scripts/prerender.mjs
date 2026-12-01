@@ -54,6 +54,19 @@ if (text.length < 20000) problems.push(`only ${text.length} chars of served text
 if (h2s < 30) problems.push(`only ${h2s} section headings in the markup`);
 if (h1s !== 1) problems.push(`${h1s} h1 elements — expected exactly 1`);
 if (html.includes('<div id="root"></div>')) problems.push("root is empty — markup was not injected");
+
+/* Markup that reached the page as text. This happens when a component passes an HTML string
+   through dangerouslySetInnerHTML with entities already escaped, or when an HTML string is
+   rendered as a child instead of a node — the reader then sees the tags. Both cases shipped
+   once; this gate is why they cannot ship again. */
+for (const tag of ["code", "b", "em", "span", "strong", "a"]) {
+  /* Two shapes reach the page as text: single-escaped (&lt;code&gt;) when a string is rendered
+     as a child, and double-escaped (&amp;lt;code&amp;gt;) when markup goes through
+     dangerouslySetInnerHTML with entities already in it. Both showed raw tags to a reader. */
+  const one = (html.match(new RegExp(`&lt;${tag}[\\s&]`, "g")) || []).length;
+  const two = (html.match(new RegExp(`&amp;lt;${tag}[\\s&]`, "g")) || []).length;
+  if (one + two) problems.push(`${one + two} escaped <${tag}> tag(s) visible as text`);
+}
 if (problems.length) {
   console.error("prerender: FAILED");
   for (const p of problems) console.error("  - " + p);
