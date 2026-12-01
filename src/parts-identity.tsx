@@ -260,6 +260,15 @@ export function SkuFieldAudit() {
         </table>
       </Demo>
       <Grid2>
+        <Block title="Where the demo data comes from">
+          <ul>
+            <li>Rituals, ritual notes, species and field colours in every demo are copied from each product&rsquo;s <code>fgc.*</code> metafields — not remembered.</li>
+            <li><code>scripts/check-demo-data.mjs</code> diffs <code>src/data.ts</code> against the Admin API and runs in the build against a snapshot; a mismatch fails the build.</li>
+            <li>This exists because it drifted: three of five rituals were invented and two species sat on the wrong handle, and no test touched both the guide and the store.</li>
+          </ul>
+        </Block>
+      </Grid2>
+      <Grid2>
         <Block title="What the numbers say">
           <ul>
             <li><b>Brain Booster is effectively Cacao Obsidian.</b> ΔE 1.5 is below the threshold where a person sees two colours at all — the bar&rsquo;s field reads as &ldquo;default&rdquo;, not as its own identity.</li>

@@ -4,6 +4,11 @@
  * Prices are the HK$100 anchor from the live store and the 15% subscription discount that the
  * selling plan group actually applies. If the store changes, this file changes with it; a guide
  * that invents a price teaches a price that does not exist.
+ *
+ * Rituals, ritual notes, species and field colours are copied from each product's `fgc.*`
+ * metafields, not remembered. They drifted once already: three of five rituals were invented and
+ * two species were attached to the wrong handle, which the brand review caught before anyone
+ * noticed from the site. scripts/check-demo-data.sh compares this file against the Admin API.
  */
 export type Sku = {
   handle: string;
@@ -25,15 +30,15 @@ export const SUB_CENTS = Math.round((BASE_CENTS * (100 - SUB_DISCOUNT_PCT)) / 10
 
 export const SKUS: Sku[] = [
   { handle: "the-brain-booster", name: "Brain Booster", species: "LION'S MANE", ritual: "The Deep Work Dose", field: "#171614",
-    ritualNote: "For the hours that need a wide horizon.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
-  { handle: "energy-spark-cordyceps", name: "Energy Spark", species: "CORDYCEPS", ritual: "The Long Haul Dose", field: "#3A2119",
-    ritualNote: "For the walk that turns into a hike.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
-  { handle: "body-guard-chaga", name: "Body Guard", species: "CHAGA", field: "#1E3328", ritual: "The Daily Armour Dose",
-    ritualNote: "For the ordinary Tuesday that has to hold.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
-  { handle: "chill-shield-reishi", name: "Chill Shield", species: "REISHI", field: "#6B3A22", ritual: "The Slow Evening Dose",
-    ritualNote: "For the hour after the laptop closes.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
-  { handle: "lady-glow-bamboo-fungus", name: "Lady Glow", species: "BAMBOO FUNGUS", field: "#4A2E28", ritual: "The Sunday Reset Dose",
-    ritualNote: "For the morning you give yourself.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
+    ritualNote: "A square, a notepad, and the part of the day that actually needs you.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
+  { handle: "energy-spark-cordyceps", name: "Energy Spark", species: "CORDYCEPS", ritual: "The 3 PM Rescue", field: "#3A2119",
+    ritualNote: "A square, a glass of water, back to the desk.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
+  { handle: "body-guard-chaga", name: "Body Guard", species: "CHAGA", ritual: "The Commuter Defense", field: "#1E3328",
+    ritualNote: "One square before the door. Coat on, phone down.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
+  { handle: "chill-shield-reishi", name: "Chill Shield", species: "REISHI", ritual: "The Deep Sleep Ritual", field: "#6B3A22",
+    ritualNote: "Two squares on a gold tray. Lights low.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
+  { handle: "lady-glow-bamboo-fungus", name: "Lady Glow", species: "BAMBOO FUNGUS", ritual: "The Morning Beauty Ritual", field: "#4A2E28",
+    ritualNote: "One square beside the mirror, before the day.", cacao: "85%", extractMg: 2000, ratio: "8:1", squares: 10, netWeightG: 100 },
 ];
 
 export const FLIGHT_CENTS = BASE_CENTS * 5;

@@ -6,11 +6,12 @@
   "description": "Fun Guy Chocolate design system \u2014 a living styleguide for every block, section and component the storefront uses.",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/verify.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/verify.mjs && node scripts/check-demo-data.mjs --fixture && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --port 4173",
     "verify": "node scripts/verify.mjs",
     "sync-brand": "bash scripts/sync-brand.sh",
-    "sync-brand:check": "bash scripts/sync-brand.sh --check"
+    "sync-brand:check": "bash scripts/sync-brand.sh --check",
+    "check:data": "node scripts/check-demo-data.mjs --fixture"
   },
   "dependencies": {
     "react": "19.3.1",
