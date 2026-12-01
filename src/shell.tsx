@@ -13,6 +13,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon, Roundel } from "./components/ui";
 import { runQuery, type Hit } from "./search";
+import { STATUS_META, type Status } from "./status";
 
 export type DocPage = {
   id: string;
@@ -21,6 +22,7 @@ export type DocPage = {
   parts: { id: string; label: string }[];
   /** extra search vocabulary — tokens, class names, file paths */
   terms?: string;
+  status?: Status;
 };
 
 export type NavGroup = { label: string; items: { id: string; label: string }[] };
@@ -204,6 +206,10 @@ export function DocsShell({
           )}
         </div>
 
+        <a className="ds-dl" href="./manual.pdf" download>
+          <Icon name="book-open" size={14} />
+          <span>PDF</span>
+        </a>
         <a
           className="ds-iconlink"
           href="https://github.com/logansolamanhermes/funguychocolate-style"
@@ -239,6 +245,13 @@ export function DocsShell({
                       {g.items.map((i) => (
                         <li key={i.id}>
                           <a href={`#${i.id}`} className={i.id === activePage ? "on" : undefined} aria-current={i.id === activePage ? "page" : undefined}>
+                            {(pages.find((p) => p.id === i.id)?.status ?? "in-force") !== "in-force" && (
+                              <span
+                                className={`ds-stdot ds-stdot--${pages.find((p) => p.id === i.id)?.status}`}
+                                title={STATUS_META[(pages.find((p) => p.id === i.id)?.status ?? "in-force") as Status].label}
+                                aria-label={STATUS_META[(pages.find((p) => p.id === i.id)?.status ?? "in-force") as Status].label}
+                              />
+                            )}
                             {i.label}
                           </a>
                         </li>
@@ -312,23 +325,39 @@ export function PageSection({
   kicker,
   title,
   lede,
+  status,
   children,
 }: {
   id: string;
   kicker: string;
   title: string;
   lede: string;
+  status?: Status;
   children: React.ReactNode;
 }) {
   return (
     <section className="ds-section" id={id}>
       <h2 className="ds-h2">
-        <span className="ds-kicker">{kicker}</span>
+        <span className="ds-kicker">
+          {kicker}
+          {status && <StatusPill status={status} />}
+        </span>
         {title}
       </h2>
       <p className="ds-lede">{lede}</p>
       {children}
     </section>
+  );
+}
+
+/** The status, said once, in the same place every time. */
+export function StatusPill({ status }: { status: Status }) {
+  const m = STATUS_META[status];
+  return (
+    <span className={`ds-status ds-status--${status}`} title={m.note}>
+      <span className="ds-status-dot" aria-hidden="true" />
+      {m.label}
+    </span>
   );
 }
 

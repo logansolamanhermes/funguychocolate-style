@@ -51,6 +51,17 @@
 .ds-kbd { font: 500 9.5px/1 var(--font-data); letter-spacing: 0.06em; color: var(--muted);
   border: 1px solid var(--ds-line); border-radius: var(--fgc-radius); padding: 3px 5px; flex: none; }
 
+/* the manual as a document, not a page: one click for the printer's copy */
+.ds-dl {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px;
+  border: 1px solid var(--ds-line); border-radius: var(--fgc-radius); background: #fff;
+  font: 600 9.5px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bronze); text-decoration: none; white-space: nowrap;
+}
+.ds-dl:hover { border-color: var(--gold); color: var(--ink); }
+@media (max-width: 620px) { .ds-dl { display: none; } }
+@media print { .ds-dl { display: none !important; } }
+
 .ds-iconlink { display: inline-flex; align-items: center; justify-content: center;
   width: 34px; height: 34px; border: 1px solid var(--ds-line); border-radius: var(--fgc-radius);
   color: var(--muted); background: #fff; }
@@ -152,7 +163,8 @@
 .ds-lede { font: 400 14px/1.6 var(--font-body); color: var(--muted); margin: 0 0 16px; max-width: 54rem; }
 
 /* ------------------------------------------------------------------ doc blocks */
-.ds-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ds-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: stretch; }
+.ds-grid2 > .ds-card { height: 100%; }
 .ds-card {
   border: 1px solid var(--ds-line); border-radius: var(--fgc-radius); background: #fff;
   padding: 14px 15px;
@@ -278,3 +290,109 @@
 @media (prefers-reduced-motion: reduce) {
   .ds * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* ---------------------------------------------------------------- status marks
+   A brand manual is only useful if a reader can tell an approved rule from a good idea.
+   Three states, one glyph language: a dot in the sidebar, a pill in the heading. */
+.ds-status {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 9px;
+  font: 600 8.5px/1.5 var(--font-body); letter-spacing: 0.13em; text-transform: uppercase;
+  padding: 2px 7px 2px 6px; border: 1px solid var(--ds-line); border-radius: var(--fgc-radius);
+  color: var(--muted); background: #fff; vertical-align: middle; white-space: nowrap;
+}
+.ds-status-dot { width: 5px; height: 5px; border-radius: 50%; flex: none; }
+.ds-status--in-force { color: var(--ink); border-color: rgba(63,122,74,.45); }
+.ds-status--in-force .ds-status-dot { background: #3f7a4a; }
+.ds-status--decided { color: var(--bronze); border-color: var(--rule); }
+.ds-status--decided .ds-status-dot { background: var(--bronze); }
+.ds-status--proposed { color: var(--muted); border-style: dashed; }
+.ds-status--proposed .ds-status-dot { background: var(--muted); opacity: .55; }
+
+.ds-stdot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.ds-stdot--decided { background: var(--bronze); }
+.ds-stdot--proposed { background: var(--muted); opacity: .5; }
+
+/* legend strip under the page intro */
+.ds-legend {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  margin: 14px 0 0; padding: 10px 12px; border: 1px solid var(--ds-line);
+  border-radius: var(--fgc-radius); background: #fff;
+}
+.ds-legend > span:first-child {
+  font: 600 9px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- print / PDF
+   The manual has to survive being emailed as a PDF. Single column, no chrome, every
+   demo shown on white, and section breaks that do not split a heading from its body. */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  .ds-head, .ds-side, .ds-toc, .ds-results, .ds-kbd, .ds-iconlink { display: none !important; }
+  .ds-body { display: block; max-width: none; padding: 0; }
+  .ds-main { padding: 0; max-width: none; }
+  .ds-article { max-width: none; }
+  .ds-section { break-inside: auto; page-break-inside: auto; padding-top: 16px; margin-top: 16px; }
+  .ds-h2 { break-after: avoid; page-break-after: avoid; }
+  .ds-demo, .ds-card, .ds-table, table { break-inside: avoid; page-break-inside: avoid; }
+  .ds-card, .ds-demo { border-color: #cbc2b2 !important; }
+  .ds-demo-surface { padding: 12px !important; }
+  /* Every dark surface must keep its fill when printed or the cream/gold text vanishes into white paper. */
+  .ds-demo-surface.dark, .ds-cover, .ds-announce, .ds-footer, .ds-cover-facts {
+    background: #161311 !important;
+    color: #EDE2C2 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .ds-cover-eyebrow, .ds-cover-meta, .ds-cover-facts dt { color: #D4AF6A !important; }
+  .ds-cover-mark em { color: #D4AF6A !important; }
+  .ds-cover { break-inside: avoid; page-break-inside: avoid; }
+  .ds-status { display: none !important; }
+  .ds-swatch-chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ds-brand { display: none; }
+  a[href^="#"] { text-decoration: none; color: inherit; }
+  .ds-print-head { display: block !important; margin-bottom: 14px; }
+  .ds-title { font-size: 26pt; }
+  .ds-status, .ds-stdot { display: none !important; }
+}
+
+/* cover block used by the print edition and shown at the top of the guide */
+.ds-cover {
+  border: 2px solid var(--cream); background: var(--obsidian); color: var(--cream);
+  padding: clamp(22px, 3.4vw, 40px); margin: 0 0 22px; border-radius: var(--fgc-radius);
+  display: grid; gap: 16px;
+}
+/* Two columns: the promise on the left, the provenance on the right. A single left-aligned
+   column leaves half a cover empty on a 1440 screen, which reads as an unfinished layout. */
+.ds-cover > .ds-cover-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(180px, .65fr); gap: clamp(16px, 3vw, 40px); align-items: start; }
+.ds-cover-left { display: grid; gap: 12px; align-content: start; }
+.ds-cover-facts { display: grid; gap: 9px; padding-left: clamp(0px, 2vw, 22px); border-left: 1px solid rgba(212,175,106,.3); }
+.ds-cover-facts > div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.ds-cover-facts dt { font: 500 9px/1.5 var(--font-data); letter-spacing: .13em; text-transform: uppercase; color: var(--gold); opacity: .8; }
+.ds-cover-facts dd { margin: 0; font: 500 11px/1.5 var(--font-data); color: var(--cream); text-align: right; }
+@media (max-width: 780px) {
+  .ds-cover > .ds-cover-body { grid-template-columns: minmax(0, 1fr); }
+  .ds-cover-facts { padding-left: 0; border-left: 0; border-top: 1px solid rgba(212,175,106,.3); padding-top: 12px; }
+}
+.ds-cover-eyebrow {
+  font: 600 9.5px/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+}
+.ds-cover-mark {
+  font-family: var(--font-caps); font-size: clamp(26px, 4.6vw, 44px); letter-spacing: .1em;
+  line-height: 1.05; text-transform: uppercase;
+}
+.ds-cover-mark em { display: block; font-style: normal; color: var(--gold); letter-spacing: .16em; }
+.ds-cover-line {
+  font-family: var(--font-display); font-style: italic; font-size: clamp(17px, 2.2vw, 23px);
+  line-height: 1.32; color: var(--cream); max-width: 26rem; text-wrap: balance;
+}
+.ds-cover-meta {
+  display: flex; gap: 16px; flex-wrap: wrap; padding-top: 12px;
+  border-top: 1px solid rgba(212,175,106,.35);
+  font: 500 9.5px/1.5 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ds-cover-meta b { color: var(--cream); font-weight: 500; }
+@media print { .ds-cover-meta { font-size: 8pt; color: #b8a37a; } }

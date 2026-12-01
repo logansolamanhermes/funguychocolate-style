@@ -24,9 +24,16 @@ for (const id of ids) {
   seen.add(id);
 }
 
-if (ids.length < 20) problems.push(`only ${ids.length} pages registered — expected the full system`);
+/* A part id that repeats its own section id is invalid HTML and silently breaks anchor jumps:
+   the sidebar highlights one node while scrollIntoView finds another. Catch it at build time. */
+const partIds = [...guide.matchAll(/\[\s*"([a-z0-9-]+)",\s*"[^"]+"/g)].map((m) => m[1]);
+const seenAll = new Map();
+for (const id of [...ids, ...partIds]) seenAll.set(id, (seenAll.get(id) ?? 0) + 1);
+for (const [id, n] of seenAll) if (n > 1) problems.push(`id "${id}" used ${n} times — a part must not reuse its section id`);
 
-const groups = ["Foundation", "Components", "Sections", "Pages", "Rules"];
+if (ids.length < 30) problems.push(`only ${ids.length} pages registered — expected the full system`);
+
+const groups = ["Brand", "Foundation", "Components", "Sections", "Pages", "Rules"];
 for (const g of groups) {
   const re = new RegExp(`group: "${g}"`, "g");
   const n = (guide.match(re) || []).length;

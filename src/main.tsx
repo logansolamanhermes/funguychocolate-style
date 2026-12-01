@@ -3,7 +3,7 @@ import { hydrateRoot } from "react-dom/client";
 import "./brand.css";
 import "./shell.css";
 import { DocsShell } from "./shell";
-import { Guide, PAGES, GROUPS, TOTAL_PAGES } from "./guide";
+import { Guide, PAGES, GROUPS, TOTAL_PAGES, statusCounts } from "./guide";
 
 /* One continuous document, like the reference styleguide: every section is on the page, the
    sidebar is the index into it, and the right rail tracks the block you are reading. A

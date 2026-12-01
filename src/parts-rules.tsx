@@ -5,8 +5,9 @@
  * they were a leaked template token, a price that disagreed with the selling plan, and copy
  * that drifted into a health claim. Those are rules, and rules belong in the guide.
  */
-import { Block, Demo, Grid2 } from "./shell";
+import { Block, Demo, Grid2, StatusPill } from "./shell";
 import { PRODUCT_COPY } from "./data";
+import { STATUS_META, type Status } from "./status";
 
 export function CopyRules() {
   return (
@@ -131,6 +132,32 @@ export function PerformanceRules() {
           </ul>
         </Block>
       </Grid2>
+    </>
+  );
+}
+
+export function StatusTally({ compute }: { compute: () => Record<Status, number> }) {
+  /* Called during render, not module init: the entry registry is built from a list that
+     references this component, so any eager count would read it before it exists. */
+  const counts = compute();
+  const total = counts["in-force"] + counts.decided + counts.proposed;
+  return (
+    <>
+      <Demo label="What is approved" note="counted from the entry registry, not typed" surface="white">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
+          {(Object.keys(STATUS_META) as Status[]).map((s) => (
+            <div key={s} style={{ border: "1px solid var(--rule-light)", borderRadius: "var(--fgc-radius)", padding: "12px 13px", background: "#fff" }}>
+              <StatusPill status={s} />
+              <p className="fgc-data" style={{ fontSize: 26, margin: "8px 0 0", lineHeight: 1 }}>{counts[s]}</p>
+              <p style={{ font: "400 11.5px/1.45 var(--font-body)", color: "var(--muted)", margin: "6px 0 0" }}>{STATUS_META[s].note}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ font: "400 11.5px/1.55 var(--font-data)", color: "var(--muted)", margin: "12px 0 0" }}>
+          {total} entries documented. The tally is generated from the same list that builds the
+          sidebar and the search index, so it cannot be stale.
+        </p>
+      </Demo>
     </>
   );
 }
