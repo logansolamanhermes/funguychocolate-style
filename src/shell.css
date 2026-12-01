@@ -122,8 +122,8 @@
 }
 .ds-side li a:hover { color: var(--ink); background: rgba(212, 175, 106, 0.09); }
 .ds-side li a.on {
-  color: var(--ink); background: rgba(212, 175, 106, 0.16);
-  border-left-color: var(--gold); font-weight: 500;
+  color: var(--ink); background: rgba(212, 175, 106, 0.26);
+  border-left-color: var(--gold); font-weight: 600;
 }
 .ds-empty { font: 400 12px/1.5 var(--font-body); color: var(--muted); padding: 10px 2px; }
 .ds-sidefoot {

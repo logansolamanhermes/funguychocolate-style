@@ -161,8 +161,10 @@ export function StatusTally({ compute }: { compute: () => Record<Status, number>
             </div>
           ))}
         </div>
-        <p style={{ font: "400 11.5px/1.55 var(--font-data)", color: "var(--muted)", margin: "12px 0 0" }}>
-          {total} entries documented. The tally is generated from the same list that builds the
+        <p style={{ font: "400 12px/1.6 var(--font-body)", color: "var(--muted)", margin: "12px 0 0" }}>
+          {total} entries documented. A zero in any column is a statement: <b>Decided 0</b> means
+          nothing has been signed off but left unbuilt — every decision has either shipped or is
+          still an open proposal. The tally is generated from the same list that builds the
           sidebar and the search index, so it cannot be stale.
         </p>
       </Demo>

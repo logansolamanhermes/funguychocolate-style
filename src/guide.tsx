@@ -419,7 +419,7 @@ function Cover({ counts }: { counts: Record<Status, number> }) {
       </div>
       <div className="ds-cover-meta">
         <span>Every demo runs the production stylesheet</span>
-        <span>· Print to A4 for a field copy</span>
+        <span>Print to A4 for a field copy &rarr;</span>
       </div>
     </div>
   );
