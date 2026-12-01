@@ -6,9 +6,10 @@
  * that invents a price teaches a price that does not exist.
  *
  * Rituals, ritual notes, species and field colours are copied from each product's `fgc.*`
- * metafields, not remembered. They drifted once already: three of five rituals were invented and
- * two species were attached to the wrong handle, which the brand review caught before anyone
- * noticed from the site. scripts/check-demo-data.sh compares this file against the Admin API.
+ * metafields, not remembered. They drifted: four of the five rituals were invented (the store
+ * uses "The 3 PM Rescue", "The Commuter Defense", "The Deep Sleep Ritual" and "The Morning Beauty
+ * Ritual"), and a 90 g net weight contradicted the 100 g the store actually holds. Nothing caught
+ * it, because no test touched both the guide and the store. scripts/check-demo-data.mjs now does.
  */
 export type Sku = {
   handle: string;

@@ -264,7 +264,7 @@ export function SkuFieldAudit() {
           <ul>
             <li>Rituals, ritual notes, species and field colours in every demo are copied from each product&rsquo;s <code>fgc.*</code> metafields — not remembered.</li>
             <li><code>scripts/check-demo-data.mjs</code> diffs <code>src/data.ts</code> against the Admin API and runs in the build against a snapshot; a mismatch fails the build.</li>
-            <li>This exists because it drifted: three of five rituals were invented and two species sat on the wrong handle, and no test touched both the guide and the store.</li>
+            <li>This exists because it drifted: four of the five rituals were invented, and a 90 g weight contradicted the store&rsquo;s 100 g. No test touched both the guide and the store, so nothing noticed.</li>
           </ul>
         </Block>
       </Grid2>
