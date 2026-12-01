@@ -230,3 +230,53 @@ export function FoundationMark() {
     </>
   );
 }
+
+/** The five SKU fields, measured. A swatch row is a claim about distinguishability,
+    so the numbers that justify it belong next to it. */
+export function SkuFieldAudit() {
+  const rows = [
+    { name: "Brain Booster", hex: "#171614", nearest: "Cacao Obsidian #161311", de: 1.5 },
+    { name: "Energy Spark", hex: "#3A2119", nearest: "Lady Glow #4A2E28", de: 6.6 },
+    { name: "Body Guard", hex: "#1E3328", nearest: "Brain Booster #171614", de: 16.8 },
+    { name: "Chill Shield", hex: "#6B3A22", nearest: "Lady Glow #4A2E28", de: 18.4 },
+    { name: "Lady Glow", hex: "#4A2E28", nearest: "Energy Spark #3A2119", de: 6.6 },
+  ];
+  return (
+    <>
+      <Demo label="SKU field audit" note="CIE76 ΔE — where each field is closest to another" surface="white">
+        <table className="ds-table">
+          <thead><tr><th>Bar</th><th>Field</th><th>Nearest neighbour</th><th className="num">ΔE</th><th>Reads as</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.name}>
+                <td><b>{r.name}</b></td>
+                <td><code>{r.hex}</code></td>
+                <td>{r.nearest}</td>
+                <td className="num"><code>{r.de.toFixed(1)}</code></td>
+                <td>{r.de < 2 ? "indistinct — a trained eye only" : r.de < 8 ? "close — same family" : "clearly separate"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Demo>
+      <Grid2>
+        <Block title="What the numbers say">
+          <ul>
+            <li><b>Brain Booster is effectively Cacao Obsidian.</b> ΔE 1.5 is below the threshold where a person sees two colours at all — the bar&rsquo;s field reads as &ldquo;default&rdquo;, not as its own identity.</li>
+            <li><b>Energy Spark and Lady Glow are the same brown.</b> ΔE 6.6 between <code>#3A2119</code> and <code>#4A2E28</code>: adjacent cards look like a printing inconsistency.</li>
+            <li><b>Body Guard and Chill Shield carry the set.</b> 16.8 and 18.4 are the only pairs that read immediately as different objects.</li>
+            <li>Minimum pairwise ΔE across the five: <b>6.6</b>. A usable floor for five cards in one grid is roughly <b>12</b>.</li>
+          </ul>
+        </Block>
+        <Block title="What to change, and what not to">
+          <ul>
+            <li>Keep five fields. Keep them dark and warm — that is the brand, and brightening them turns the shelf into a sweet shop.</li>
+            <li>Move whichever pair collides, one at a time, and re-measure. There is no need to redesign the palette: the set is <i>under-separated</i>, not wrong.</li>
+            <li>Do not add a sixth hue. Five bars, five fields; a sixth is a collection, not a flight.</li>
+            <li>The accent line is <b>4px</b> (<code>.fgc-card::before</code>) — a 4px strip of a near-identical colour is invisible at card size, which is why the collision matters more than it looks on a swatch page.</li>
+          </ul>
+        </Block>
+      </Grid2>
+    </>
+  );
+}

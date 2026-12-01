@@ -205,6 +205,8 @@
 .ds-table td { padding: 7px 9px; border-bottom: 1px solid var(--ds-line-soft); vertical-align: top; }
 .ds-table tr:last-child td { border-bottom: 0; }
 .ds-table code { font: 500 11px/1 var(--font-data); }
+/* a numeric column aligns header and figures the same way, or the header floats off its data */
+.ds-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* swatches */
 .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }

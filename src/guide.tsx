@@ -11,6 +11,7 @@ import {
   FoundationType,
   FoundationSpace,
   FoundationMark,
+  SkuFieldAudit,
 } from "./parts-identity";
 import {
   Buttons,
@@ -74,6 +75,7 @@ const E: Entry[] = [
       ["type", "Type", <FoundationType key="t" />],
       ["space", "Space, radius & frame", <FoundationSpace key="s" />],
       ["mark", "The mark", <FoundationMark key="m" />],
+      ["sku-fields", "SKU fields, measured", <SkuFieldAudit key="sk" />],
     ],
   },
   {
