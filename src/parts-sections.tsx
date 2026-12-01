@@ -108,7 +108,9 @@ export function HeroSection() {
           <div className="fgc-hero__face">
             <div className="fgc-hero__stack">
               <p className="fgc-eyebrow">CRAFTSMAN APOTHECARY · 85% SINGLE-ORIGIN DARK</p>
-              <h1 style={{ margin: "12px 0" }}>Real Chocolate.<br />Real Dose.<br />Made by Hand.</h1>
+              <div className="fgc-demo-h1" style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(38px,5.6vw,68px)", lineHeight: 1.02, letterSpacing: "-0.01em", margin: "12px 0" }}>
+                Real Chocolate.<br />Real Dose.<br />Made by Hand.
+              </div>
               <p className="fgc-hero__sub" style={{ margin: "0 auto", maxWidth: "34rem" }}>{PRODUCT_COPY.sub}</p>
               <p className="fgc-hero__micro">{PRODUCT_COPY.micro}</p>
               <div className="fgc-hero__cta">

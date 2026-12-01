@@ -51,7 +51,7 @@ export function PdpPage() {
           </div>
           <div className="fgc-product__info" style={{ position: "static" }}>
             <p className="fgc-eyebrow" style={{ margin: 0 }}>{SKUS[0].ritual}</p>
-            <h1 className="fgc-sku" style={{ fontSize: 34, margin: "8px 0 6px" }}>Brain Booster</h1>
+            <div className="fgc-sku" style={{ fontFamily: "var(--font-caps)", fontSize: 34, letterSpacing: ".06em", lineHeight: 1.1, margin: "8px 0 6px" }}>Brain Booster</div>
             <span className="fgc-data fgc-spine" style={{ fontSize: 10.5 }}><Spine /></span>
             <p style={{ font: "italic 400 15px/1.5 var(--font-display)", color: "var(--muted)", margin: "8px 0 14px" }}>{SKUS[0].ritualNote}</p>
             <div className="fgc-product__specs" style={{ margin: "0 0 14px" }}>
@@ -288,7 +288,7 @@ export function PasswordPage() {
         <div style={{ maxWidth: 400, margin: "0 auto", textAlign: "center" }}>
           <span style={{ color: "var(--bronze)", display: "inline-block" }}><Roundel size={72} /></span>
           <p className="fgc-eyebrow" style={{ margin: "12px 0 6px" }}>OPENING SOON</p>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: 34, margin: "0 0 8px" }}>Fun Guy Chocolate</h1>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 34, margin: "0 0 8px" }}>Fun Guy Chocolate</div>
           <p style={{ font: "400 13.5px/1.6 var(--font-body)", color: "var(--muted)", margin: "0 0 18px" }}>
             Small batches. No added caffeine. Opening soon.
           </p>
@@ -321,7 +321,7 @@ export function NotFoundPage() {
     <>
       <Demo label="404" surface="white">
         <div style={{ maxWidth: 460 }}>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: 38, margin: "0 0 8px" }}>Page not found</h1>
+          <div style={{ fontFamily: "var(--font-display)", fontSize: 38, margin: "0 0 8px" }}>Page not found</div>
           <p style={{ font: "400 14px/1.6 var(--font-body)", color: "var(--muted)", margin: "0 0 16px" }}>
             That page has gone to ground. Try the shop, or search below.
           </p>

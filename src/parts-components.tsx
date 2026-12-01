@@ -106,6 +106,7 @@ export function ProductCardDemo() {
                   <button
                     type="button"
                     className="fgc-btn fgc-btn--outline"
+                    aria-label={`Save ${s.name} to your list`}
                     aria-pressed={Boolean(liked[s.handle])}
                     onClick={() => setLiked((l) => ({ ...l, [s.handle]: !l[s.handle] }))}
                     style={{ minWidth: 0, padding: "10px 12px" }}
