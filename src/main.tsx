@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { hydrateRoot } from "react-dom/client";
 import "./brand.css";
 import "./shell.css";
 import { DocsShell } from "./shell";
@@ -10,7 +10,9 @@ import { Guide, PAGES, GROUPS, TOTAL_PAGES } from "./guide";
    chapter-per-route split would break "⌘K then Enter lands you on the rule" — the whole point
    of a reference is that a link to a rule opens at that rule. */
 
-createRoot(document.getElementById("root")!).render(
+/* prerender wrote the markup into #root; hydrate so the served HTML works before JS runs
+   and the page becomes interactive without a second render */
+hydrateRoot(document.getElementById("root")!, 
   <StrictMode>
     <DocsShell
       groups={GROUPS}
