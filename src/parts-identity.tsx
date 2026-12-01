@@ -1,0 +1,221 @@
+/**
+ * Identity — the tokens everything else is built from.
+ *
+ * The rule that governs this page: these are not style suggestions, they are the only values the
+ * theme is allowed to use. Every demo in this guide imports the same stylesheet the store does,
+ * so what you see here is what ships.
+ */
+import { Block, Demo, Grid2 } from "./shell";
+import { Icon, Roundel } from "./components/ui";
+import { SKUS } from "./data";
+
+const COLOURS: { name: string; token: string; value: string; role: string }[] = [
+  { name: "Cacao Obsidian", token: "--obsidian", value: "#161311", role: "Primary ink; the dominant dark field" },
+  { name: "Champagne Gold", token: "--gold", value: "#D4AF6A", role: "Linework, eyebrow caps, primary CTA" },
+  { name: "Champagne Cream", token: "--cream", value: "#EDE2C2", role: "The frame — borders on dark surfaces" },
+  { name: "Parchment", token: "--parchment", value: "#F2ECE1", role: "Page background" },
+  { name: "Bronze", token: "--bronze", value: "#8C6239", role: "Secondary accent, hover, rules" },
+  { name: "Muted", token: "--muted", value: "#6B6257", role: "Secondary copy, captions, metadata" },
+  { name: "Cobalt", token: "--cobalt", value: "#1B4DFF", role: "Verification / temperature states only" },
+];
+
+export function FoundationTokens() {
+  return (
+    <>
+      <Demo label="Colour tokens" note="var(--token) — never the hex" surface="white">
+        <div className="ds-swatches">
+          {COLOURS.map((c) => (
+            <div className="ds-swatch" key={c.token}>
+              <div className="ds-swatch-chip" style={{ background: `var(${c.token})` }} />
+              <div className="ds-swatch-meta">
+                <span className="ds-swatch-name">{c.name}</span>
+                <span className="ds-swatch-value">{c.token} · {c.value}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p style={{ font: "400 12px/1.6 var(--font-body)", color: "var(--muted)", margin: "12px 0 0" }}>
+          Each SKU also carries its own field colour, read from the <code className="ds-inline-code">fgc.field_color</code>{" "}
+          metafield and applied as <code className="ds-inline-code">--sku-field</code>. The five fields:
+        </p>
+        <div className="ds-swatches" style={{ marginTop: 10 }}>
+          {SKUS.map((s) => (
+            <div className="ds-swatch" key={s.handle}>
+              <div className="ds-swatch-chip" style={{ background: s.field, height: 44 }} />
+              <div className="ds-swatch-meta">
+                <span className="ds-swatch-name">{s.name}</span>
+                <span className="ds-swatch-value">{s.field}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Demo>
+
+      <Grid2>
+        <Block title="Why a token, not a hex">
+          <ul>
+            <li>A merchant can change <code>--fgc-radius</code> in the theme editor; a hardcoded <code>2px</code> would not follow.</li>
+            <li>Gold is a <b>line</b>, not a fill. The only filled gold in the system is the primary button.</li>
+            <li>Colour changes happen at a gold contour — never a gradient seam between two fields.</li>
+            <li>Cobalt is reserved. Using it for anything else makes verification meaningless.</li>
+          </ul>
+        </Block>
+        <Block title="The frame law">
+          <ul>
+            <li>Every dark surface carries <code>2px solid var(--cream)</code>, inset from the edge by the gutter.</li>
+            <li>This is the box&rsquo;s cream border, translated to the page. It is not decoration.</li>
+            <li>Depth comes from the frame and the dark field — not from drop shadows.</li>
+          </ul>
+        </Block>
+      </Grid2>
+    </>
+  );
+}
+
+export function FoundationType() {
+  return (
+    <>
+      <Demo label="Type specimens" note="Cinzel · Cormorant Garamond · Inter · IBM Plex Mono" surface="white">
+        <div style={{ display: "grid", gap: 18 }}>
+          <div>
+            <p className="fgc-eyebrow" style={{ marginBottom: 6 }}>Cinzel — caps</p>
+            <p className="fgc-sku" style={{ fontSize: 34, margin: 0 }}>The Fun Guy Chocolate</p>
+            <p style={{ font: "400 11px/1.5 var(--font-data)", color: "var(--muted)", marginTop: 4 }}>
+              --font-caps · 400/600 · wordmark, section caps, SKU names
+            </p>
+          </div>
+          <hr className="fgc-rule" />
+          <div>
+            <p className="fgc-eyebrow" style={{ marginBottom: 6 }}>Cormorant Garamond — display</p>
+            <p style={{ fontFamily: "var(--font-display)", fontSize: "clamp(30px,5vw,52px)", lineHeight: 1.04, margin: 0 }}>
+              Real Chocolate.<br />Real Dose.<br />Made by Hand.
+            </p>
+            <p style={{ font: "italic 400 16px/1.5 var(--font-display)", color: "var(--muted)", marginTop: 6 }}>
+              For the hours that need a wide horizon.
+            </p>
+            <p style={{ font: "400 11px/1.5 var(--font-data)", color: "var(--muted)" }}>
+              --font-display · 400/500 · italic 400 · h1, h2, product names, pull-quotes
+            </p>
+          </div>
+          <hr className="fgc-rule" />
+          <div>
+            <p className="fgc-eyebrow" style={{ marginBottom: 6 }}>Inter — body</p>
+            <p style={{ font: "400 16px/1.6 var(--font-body)", margin: 0, maxWidth: "46rem" }}>
+              Five bars. Ten squares each. Deep, velvety 85% single-origin dark — rich chocolate first,
+              mushroom quietly in the background. Made in small batches.
+            </p>
+            <p style={{ font: "400 11px/1.5 var(--font-data)", color: "var(--muted)", marginTop: 6 }}>
+              --font-body · 400/500/600 · paragraphs, navigation, buttons, labels
+            </p>
+          </div>
+          <hr className="fgc-rule" />
+          <div>
+            <p className="fgc-eyebrow" style={{ marginBottom: 6 }}>IBM Plex Mono — data</p>
+            <p className="fgc-data" style={{ fontSize: 26, margin: 0 }}>HK$100.00 · 2,000 mg · 8:1 · 10 squares</p>
+            <p style={{ font: "400 11px/1.5 var(--font-data)", color: "var(--muted)", marginTop: 6 }}>
+              --font-data · 400/500/600 · prices, mg/ratio specs, counts, legal fine print
+            </p>
+          </div>
+        </div>
+      </Demo>
+
+      <Grid2>
+        <Block title="The type law">
+          <ul>
+            <li><b>Two families maximum</b> in any one component: display + body, or data + body.</li>
+            <li>H1 is one scale: <code>clamp(40px, 6vw, 72px)</code>. Never override per page.</li>
+            <li>Caps labels are 9–11px at <code>.14em–.16em</code> tracking. Body copy is never letterspaced.</li>
+            <li>Numerals in prices and specs are tabular: <code>font-variant-numeric: tabular-nums</code>.</li>
+            <li>No third sans. No script. No all-caps paragraphs.</li>
+          </ul>
+        </Block>
+        <Block title="Where each one is earned">
+          <ul>
+            <li><b>Cinzel</b> for authority: the wordmark, a SKU name, a section cap. Never a paragraph.</li>
+            <li><b>Cormorant</b> for voice: headlines and product names. It is the brand&rsquo;s handwriting.</li>
+            <li><b>Inter</b> for work: everything a customer has to read to act.</li>
+            <li><b>Plex Mono</b> for facts: a number you might compare or copy is set in mono.</li>
+          </ul>
+        </Block>
+      </Grid2>
+    </>
+  );
+}
+
+export function FoundationSpace() {
+  return (
+    <>
+      <Demo label="Spacing, radius and the content line" surface="white">
+        <div style={{ display: "grid", gap: 10 }}>
+          {[8, 16, 24, 32, 48, 64].map((n) => (
+            <div key={n} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <span className="fgc-data" style={{ width: 46, color: "var(--muted)", fontSize: 11 }}>{n}px</span>
+              <span style={{ height: 10, width: n * 3, background: "var(--gold)", opacity: 0.75 }} />
+            </div>
+          ))}
+          <hr className="fgc-rule" style={{ margin: "10px 0" }} />
+          <div style={{ display: "flex", gap: 14, alignItems: "center", flexWrap: "wrap" }}>
+            <span className="fgc-btn fgc-btn--dark" style={{ minHeight: 40, padding: "10px 16px", fontSize: 10 }}>Radius 2px</span>
+            <span className="fgc-btn fgc-btn--gold" style={{ minHeight: 40, padding: "10px 16px", fontSize: 10 }}>Same token</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--bronze)" }}>
+              <Roundel size={26} /> <span className="fgc-label">circles exempt</span>
+            </span>
+          </div>
+        </div>
+      </Demo>
+
+      <Grid2>
+        <Block title="The spacing law">
+          <ul>
+            <li>8px grid. Text tiers inside a block sit <b>8–12px</b> apart.</li>
+            <li>Distinct blocks sit <b>32–48px</b> apart.</li>
+            <li>A section opens and closes with <code>clamp(64px, 8vw, 128px)</code>.</li>
+            <li>Horizontal gutter is one token: <code>--gutter: clamp(20px, 5vw, 72px)</code>.</li>
+            <li>Max content width 1320px, centred.</li>
+          </ul>
+        </Block>
+        <Block title="One content line, everywhere">
+          <ul>
+            <li>Content starts on the gutter on every page, in every section, in every block.</li>
+            <li>Inside the cart drawer, search palette and mobile menu, measure the <b>first text or icon</b>, not the panel edge.</li>
+            <li>Radius is <code>--fgc-radius</code> = 2px, because the box is a rectangle. Circles are the only exception.</li>
+            <li>No shadows on content surfaces.</li>
+          </ul>
+        </Block>
+      </Grid2>
+    </>
+  );
+}
+
+export function FoundationMark() {
+  return (
+    <>
+      <Demo label="The roundel" note="snippets/fgc-roundel.liquid" surface="white">
+        <div style={{ display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap" }}>
+          <span style={{ color: "var(--bronze)" }}><Roundel size={96} /></span>
+          <span style={{ color: "var(--cream)", background: "var(--obsidian)", padding: 18, borderRadius: "var(--fgc-radius)" }}><Roundel size={64} /></span>
+          <span style={{ color: "var(--gold)" }}><Roundel size={40} /></span>
+          <span style={{ color: "var(--obsidian)" }}><Roundel size={24} /></span>
+        </div>
+      </Demo>
+      <Grid2>
+        <Block title="Rules">
+          <ul>
+            <li>Continuous line, 1.5 stroke, drawn on a 96-box. It scales to 24px without breaking.</li>
+            <li>Inherits <code>currentColor</code>, so it is bronze on parchment and gold on obsidian.</li>
+            <li>It is the only purely ornamental element allowed. Everything else must carry meaning.</li>
+            <li>Never place it on a photograph without a cream frame.</li>
+          </ul>
+        </Block>
+        <Block title="The wordmark stack">
+          <ul>
+            <li>Four tiers: THE / FUN GUY / CHOCOLATE / SKU. The header uses the middle two.</li>
+            <li>Cinzel, uppercase, tracked <code>.14em</code>. The SKU line is smaller and wider.</li>
+            <li>The logo image picker replaces the whole stack — never half of it.</li>
+            <li>Alt text is the brand name, not &ldquo;logo&rdquo;.</li>
+          </ul>
+        </Block>
+      </Grid2>
+    </>
+  );
+}

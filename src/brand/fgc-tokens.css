@@ -1,0 +1,127 @@
+/* Fun Guy Chocolate — global tokens. Governing docs: brand-style-guide.md v2.0, web-style.md v1.0.
+   Cobalt #1B4DFF is reserved for verification/temperature states only.
+   Panes are flat fills: no gradients, no glow effects. */
+:root{
+  --obsidian:#161311;
+  --gold:#D4AF6A;
+  --cream:#EDE2C2;
+  --parchment:#F2ECE1;
+  --bronze:#8C6239;
+  --cobalt:#1B4DFF;
+  --ink:#161311;
+  --muted:#6B6257;
+  --rule:rgba(212,175,106,.45);
+  --rule-light:rgba(140,98,57,.25);
+  --sku-field:#171614;
+  --font-caps:"Cinzel",Trajan,Georgia,serif;
+  --font-display:"Cormorant Garamond",Georgia,serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,monospace;
+  --gutter:clamp(20px,5vw,72px);
+  --fgc-radius:2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--obsidian)}
+body.fgc-body{margin:0;background:var(--parchment);color:var(--ink);font:400 17px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:32px}
+h3{font-size:22px}
+p{margin:0 0 1em}
+::selection{background:var(--gold);color:var(--obsidian)}
+.fgc-skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--obsidian);color:var(--gold);padding:12px 18px}
+.fgc-skip:focus{left:12px;top:12px}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.fgc-wrap{max-width:1320px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.fgc-frame{border:2px solid var(--cream);padding:clamp(20px,3vw,40px);border-radius:var(--fgc-radius)}
+.fgc-caps{font-family:var(--font-caps);text-transform:uppercase;letter-spacing:.08em}
+.fgc-sku{font-family:var(--font-caps);text-transform:uppercase;letter-spacing:.06em;font-weight:400}
+.fgc-eyebrow{font:600 11px/1.5 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze)}
+.fgc-data,.fgc-num,.fgc-price-figure{font-family:var(--font-data)!important;font-variant-numeric:tabular-nums lining-nums!important;font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:.04em}
+.fgc-label{font:600 11px/1.4 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fgc-rule{border:0;border-top:1px solid var(--rule);margin:0;border-radius:var(--fgc-radius)}
+.fgc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 26px;border:1px solid var(--obsidian);border-radius:var(--fgc-radius);text-decoration:none;cursor:pointer;font:600 12px/1 var(--font-body);letter-spacing:.13em;text-transform:uppercase;transition:background .2s,color .2s}
+.fgc-btn--gold{background:var(--gold);border-color:var(--gold);color:var(--obsidian)}
+.fgc-btn--gold:hover{background:#c49a57;border-color:#c49a57}
+.fgc-btn--outline{border-color:currentColor;background:transparent;color:inherit}
+.fgc-btn--outline:hover{background:var(--gold);border-color:var(--gold);color:var(--obsidian)}
+.fgc-btn--dark{background:var(--obsidian);border-color:var(--obsidian);color:var(--cream)}
+.fgc-btn--dark:hover{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.fgc-mono-link{font:500 11px/1.4 var(--font-data);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.fgc-mono-link:hover{color:var(--bronze)}
+.fgc-verified{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cobalt);color:var(--cobalt);padding:6px 10px;font:500 10px/1 var(--font-data);letter-spacing:.14em;text-transform:uppercase;border-radius:var(--fgc-radius)}
+.fgc-verified::before{content:"✓";font-weight:600;border-radius:var(--fgc-radius)}
+.fgc-placeholder{background:repeating-linear-gradient(45deg,rgba(212,175,106,.06) 0 12px,rgba(212,175,106,.02) 12px 24px)}
+.fgc-placeholder-label{font:500 10px/1.4 var(--font-data);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:.8}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+
+/* ---- Shiny primary buttons (adapted from 21st.dev @designali-in shiny-button) ----
+   Technique: @property-animated conic "comet" ring around the border
+   (padding-box/border-box double background) + rotating inner sheen;
+   animations paused at rest, running on hover. Brand reading: gold foil
+   catching hard directional light — a moving specular highlight, not a
+   gradient fill (web-style.md §2.3 pane rule untouched). */
+@property --fgc-shine-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --fgc-shine-offset { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@property --fgc-shine-percent { syntax: "<percentage>"; initial-value: 5%; inherits: false; }
+
+.fgc-btn--dark, .fgc-btn--gold {
+  --fgc-shine: #D4AF6A;
+  --fgc-shine-soft: #E9CE94;
+  --fgc-btn-fill: var(--obsidian);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--fgc-btn-fill), var(--fgc-btn-fill)) padding-box,
+    conic-gradient(
+      from calc(var(--fgc-shine-angle) - var(--fgc-shine-offset)),
+      transparent,
+      var(--fgc-shine) var(--fgc-shine-percent),
+      var(--fgc-shine-soft) calc(var(--fgc-shine-percent) * 2),
+      var(--fgc-shine) calc(var(--fgc-shine-percent) * 3),
+      transparent calc(var(--fgc-shine-percent) * 4)
+    ) border-box;
+  transition: --fgc-shine-offset .8s cubic-bezier(.25, 1, .5, 1),
+              --fgc-shine-percent .8s cubic-bezier(.25, 1, .5, 1),
+              background .2s;
+}
+.fgc-btn--gold {
+  --fgc-shine: #F4E7BE;
+  --fgc-shine-soft: #FFF6DF;
+  --fgc-btn-fill: var(--gold);
+}
+.fgc-btn--dark:hover, .fgc-btn--dark:focus-visible { --fgc-btn-fill: var(--bronze); }
+.fgc-btn--gold:hover, .fgc-btn--gold:focus-visible { --fgc-btn-fill: #c49a57; }
+
+.fgc-btn--dark::after, .fgc-btn--gold::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  z-index: -1;
+  background: linear-gradient(-50deg, transparent, var(--fgc-shine), transparent);
+  -webkit-mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+  mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+  opacity: 0;                      /* glint only appears on hover/focus */
+  transition: opacity .25s ease;
+  animation: fgc-shine-spin 3s linear infinite paused;
+}
+.fgc-btn--dark:is(:hover, :focus-visible)::after,
+.fgc-btn--gold:is(:hover, :focus-visible)::after { opacity: .6; }
+.fgc-btn--dark:is(:hover, :focus-visible), .fgc-btn--gold:is(:hover, :focus-visible),
+.fgc-btn--dark:is(:hover, :focus-visible)::after, .fgc-btn--gold:is(:hover, :focus-visible)::after {
+  animation-play-state: running;
+}
+.fgc-btn--dark:is(:hover, :focus-visible), .fgc-btn--gold:is(:hover, :focus-visible) {
+  --fgc-shine-percent: 20%;
+  --fgc-shine-offset: 95deg;
+}
+.fgc-btn--dark:active, .fgc-btn--gold:active { translate: 0 1px; }
+@keyframes fgc-shine-spin { to { rotate: 360deg; } }

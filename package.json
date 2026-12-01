@@ -1,0 +1,24 @@
+{
+  "name": "funguychocolate-style",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fun Guy Chocolate design system \u2014 a living styleguide for every block, section and component the storefront uses.",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/verify.mjs && vite build",
+    "preview": "vite preview --port 4173",
+    "verify": "node scripts/verify.mjs",
+    "sync-brand": "bash scripts/sync-brand.sh",
+    "sync-brand:check": "bash scripts/sync-brand.sh --check"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "6.4.6",
+    "typescript": "^5.9.0"
+  }
+}

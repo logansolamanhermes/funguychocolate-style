@@ -1,0 +1,206 @@
+/* Fun Guy Chocolate — product / collection / cart / shared UI overrides.
+   Keeps Dawn commerce markup functional while applying the v1.0 brand. */
+fgc-product-page,
+.product{flex:1}
+.fgc-product{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);padding:clamp(64px,8vw,128px) var(--gutter);max-width:1320px;margin-inline:auto}
+.fgc-product__media{display:grid;gap:14px;align-content:start;background:var(--sku-field);border:2px solid var(--cream);padding:clamp(14px,2vw,24px);border-radius:var(--fgc-radius)}
+.fgc-product{--sku-field:#171614}
+.fgc-spine{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+.fgc-product__info{position:sticky;top:96px;align-self:start}
+@media (min-width: 900px) {
+  .fgc-product__info {
+    margin-right: 10%;
+  }
+}
+.fgc-product__badge{margin-bottom:20px}
+.fgc-product__specs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(140,98,57,.35);margin:26px 0;border-radius:var(--fgc-radius)}
+.fgc-product__spec{padding:16px 12px;border-right:1px solid rgba(140,98,57,.35);text-align:center}
+.fgc-product__spec:last-child{border-right:0}
+.fgc-product__spec b{display:block;font:500 15px/1.3 var(--font-data);font-variant-numeric:tabular-nums}
+.fgc-product__spec span{display:block;margin-top:8px;font:600 9px/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fgc-product__buy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+.fgc-product__buy .fgc-btn{min-width:220px}
+.fgc-product__price{font:500 30px/1.2 var(--font-data);font-variant-numeric:tabular-nums}
+.fgc-accordion{border-top:1px solid var(--rule)}
+.fgc-accordion details{border-bottom:1px solid var(--rule)}
+.fgc-accordion summary{list-style:none;cursor:pointer;padding:18px 0;font:600 11px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase}
+.fgc-accordion summary::-webkit-details-marker{display:none}
+.fgc-accordion summary::after{content:"+";float:right;font:400 16px/1 var(--font-data)}
+.fgc-accordion details[open] summary::after{content:"−"}
+.fgc-accordion__body{padding:0 0 20px;font-size:15px;line-height:1.7;max-width:70ch}
+@media(max-width:899px){.fgc-product{grid-template-columns:1fr}.fgc-product__info{position:static}}
+
+.fgc-collection{padding:clamp(64px,8vw,128px) 0}
+.fgc-collection__head{max-width:720px;margin-bottom:44px}
+.fgc-collection__head h1{margin-bottom:18px}
+.fgc-cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+.fgc-card{border:2px solid var(--cream);background:var(--parchment);display:flex;flex-direction:column;position:relative;border-radius:var(--fgc-radius);overflow:hidden}
+.fgc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sku-field,#171614);border-radius:var(--fgc-radius);overflow:hidden}
+.fgc-card__media{aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--rule)}
+.fgc-card__media img{width:100%;height:100%;object-fit:cover}
+.fgc-fivecard__art .fgc-monogram,.fgc-card__media .fgc-monogram{opacity:.5}
+.fgc-card__body{padding:22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.fgc-card__title{font-family:var(--font-caps);text-transform:uppercase;letter-spacing:.06em;font-size:19px;font-weight:400}
+.fgc-card__spec{font:400 12px/1.6 var(--font-data);text-transform:uppercase;letter-spacing:.04em;color:var(--bronze)}
+.fgc-card__price{font:500 18px/1.2 var(--font-data);font-variant-numeric:tabular-nums}
+.fgc-card__actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+/* Dawn's native cart/drawer/gift card remnants: strip default rounded shadows */
+.button,.shopify-section--cart-drawer .button,.cart__checkout-button{border-radius:var(--fgc-radius);box-shadow:none!important;font-family:var(--font-body)!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.price,.price-item{font-family:var(--font-data)!important;font-variant-numeric:tabular-nums!important}
+.fgc-body .field__input,
+.fgc-body input[type="text"],
+.fgc-body input[type="email"],
+.fgc-body input[type="tel"],
+.fgc-body textarea,
+.fgc-body select{border-radius:var(--fgc-radius)}
+.fgc-cart-empty{padding:80px 0;text-align:center}
+.fgc-cart-empty h1{font-size:42px;margin-bottom:18px}
+.fgc-cart-empty a{margin-top:20px}
+
+/* Alice-style world-building: the ritual name is the playful layer; the
+   specification grid below it stays tabular and factual. */
+.fgc-card__ritual{
+  font:italic 13px/1.3 var(--font-display);
+  color:var(--fgc-bronze,#8C6239);
+  letter-spacing:.01em;
+  margin:0 0 6px;
+}
+@media (min-width:750px){ .fgc-card__ritual{font-size:15px} }
+
+/* Emotional opening: a feeling first, the evidence immediately behind it. */
+.fgc-lede{
+  border-bottom:1px solid var(--rule,#D4AF6A);
+  padding:0 0 28px;
+  margin:0 0 36px;
+}
+.fgc-lede h2{
+  font-family:var(--font-display,Georgia,serif);
+  font-weight:400;
+  font-size:clamp(28px,3.6vw,46px);
+  line-height:1.1;
+  letter-spacing:-.02em;
+  margin:0 0 14px;
+  color:var(--ink,#161311);
+}
+.fgc-lede__sub{
+  font-family:var(--font-display,Georgia,serif);
+  font-style:italic;
+  font-size:clamp(17px,1.6vw,21px);
+  line-height:1.5;
+  color:var(--muted,#6B665E);
+  margin:0;
+  max-width:56ch;
+}
+.fgc-prose .fgc-pull{
+  font-family:var(--font-display,Georgia,serif);
+  font-style:italic;
+  font-size:clamp(20px,2.2vw,28px);
+  line-height:1.35;
+  color:var(--bronze,#8C6239);
+  border-left:2px solid var(--gold,#D4AF6A);
+  padding:8px 0 8px 22px;
+  margin:44px 0 0;
+}
+@media(max-width:749px){
+  .fgc-lede{padding-bottom:20px;margin-bottom:26px}
+  .fgc-prose .fgc-pull{margin-top:32px;padding-left:16px}
+}
+
+/* Playbook rebuild: five-bar selection and single-CTA offer. */
+.fgc-fivegrid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;
+  margin:34px 0 26px;
+}
+@media(max-width:1100px){.fgc-fivegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:749px){.fgc-fivegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.fgc-fivecard{
+  display:block;color:inherit;text-decoration:none;position:relative;
+  border:2px solid var(--cream,#EDE2C2);padding:14px;background:rgba(255,255,255,.03);
+  transition:background .18s ease,transform .18s ease;;border-radius:var(--fgc-radius);overflow:hidden}
+.fgc-fivecard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sku-field,#171614);border-radius:var(--fgc-radius);overflow:hidden}
+.fgc-fivecard:hover,.fgc-fivecard:focus-visible{background:rgba(212,175,106,.12);transform:translateY(-2px);border-radius:var(--fgc-radius);overflow:hidden}
+.fgc-fivecard__art{aspect-ratio:3/4;margin-bottom:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.fgc-fivecard__art img{width:100%;height:100%;object-fit:cover}
+.fgc-fivecard__title{font-family:var(--font-caps);text-transform:uppercase;letter-spacing:.06em;font-size:17px;font-weight:400;margin:0 0 8px}
+.fgc-fivecard__spec{font-size:10px;letter-spacing:.1em;opacity:.75;margin:0 0 8px}
+.fgc-fivecard__price{font-family:var(--font-data,monospace);font-size:15px;margin:0}
+.fgc-fivecard__foot{text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:24px}
+.fgc-fivecard__foot a{color:var(--gold,#D4AF6A);text-underline-offset:4px}
+.fgc-proof__norm{
+  text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted,#6B665E);margin:18px 0 0;
+}
+.fgc-proof__norm a{color:inherit;text-underline-offset:4px}
+
+/* Playbook: one dominant CTA, value comparison in view, risk reversal stated. */
+.fgc-product__unit{
+  display:block;font-family:var(--font-data,monospace);font-size:11px;
+  letter-spacing:.08em;opacity:.65;margin-top:6px;
+}
+.fgc-product__reassure{
+  font-size:12px;line-height:1.5;color:var(--muted,#6B665E);margin:12px 0 0;
+}
+.fgc-product__reassure a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+
+.fgc-hero__badge{
+  position:absolute;left:16px;bottom:44px;
+  font:400 10px/1 var(--font-data,monospace);letter-spacing:.16em;
+  color:var(--gold,#D4AF6A);border:1px solid var(--gold,#D4AF6A);padding:7px 10px;;border-radius:var(--fgc-radius)}
+
+.fgc-fivecard__buy{width:100%;margin-top:8px;font-size:10px!important}
+.fgc-product__buy{display:block;width:100%;gap:10px}
+.fgc-product__buy>div{width:100%}
+.fgc-product__buy form{width:100%;max-width:none}
+.fgc-product__buy form button{width:100%;min-width:0}
+.fgc-product__buy form>button+button{margin-top:10px}
+.fgc-product__buy .fgc-plans{display:block;width:100%}
+
+.fgc-product__dose{margin:10px 0 0;font:400 14px/1.55 var(--font-data);color:var(--muted)}
+
+/* Purchase plan cards — pattern from 21st.dev @0xUrvish pricing-card */
+.fgc-plans{margin:18px 0}
+.fgc-plans__title{font:600 11px/1.4 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.fgc-plans__list{display:grid;gap:10px}
+.fgc-plan{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:12px;border:1px solid rgba(140,98,57,.35);border-radius:var(--fgc-radius);padding:15px;cursor:pointer;transition:border-color .25s,background .25s}
+.fgc-plan:has(input:checked){border:2px solid var(--obsidian);background:rgba(212,175,106,.12);padding:14px}
+.fgc-plan input{position:absolute;opacity:0;pointer-events:none}
+.fgc-plan__radio{width:20px;height:20px;border:2px solid rgba(140,98,57,.35);border-radius:50%;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:border-color .25s}
+.fgc-plan__radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--obsidian);transform:scale(0);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.fgc-plan input:checked ~ .fgc-plan__radio{border-color:var(--obsidian)}
+.fgc-plan input:checked ~ .fgc-plan__radio::after{transform:scale(1)}
+.fgc-plan__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.fgc-plan__name{font-family:var(--font-caps);text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+.fgc-plan__desc{font:italic 13px/1.3 var(--font-display);color:var(--muted)}
+.fgc-plan__badge{font:500 10px/1 var(--font-data);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);color:var(--bronze);padding:4px 7px;border-radius:var(--fgc-radius)}
+.fgc-plan__price{text-align:right;display:flex;flex-direction:column;gap:2px}
+.fgc-plan__price b{font-size:16px;font-weight:500}
+.fgc-plan__price i{font:400 10px/1 var(--font-data);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--muted)}
+.fgc-plan__more{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.fgc-plan input:checked ~ .fgc-plan__more{grid-template-rows:1fr}
+.fgc-plan__more-in{overflow:hidden;min-height:0;display:block}
+.fgc-plan__features{list-style:none;margin:0;padding:0;display:grid;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.fgc-plan input:checked ~ .fgc-plan__more .fgc-plan__features{opacity:1;transform:none;transition-delay:.12s}
+.fgc-plan__features li{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink)}
+.fgc-plan__features li svg{color:var(--bronze);flex:0 0 auto}
+.fgc-plan__divider{display:block;height:1px;background:rgba(140,98,57,.25);margin:14px 0}
+.fgc-plan__qty{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fgc-plan__qty-label{font:600 11px/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+.fgc-plan__qty-ctrl{display:flex;align-items:center;gap:10px;border:1px solid rgba(140,98,57,.35);border-radius:var(--fgc-radius);padding:4px 8px}
+.fgc-plan__qty-btn{width:26px;height:26px;border:0;background:none;cursor:pointer;font:500 15px/1 var(--font-data);color:var(--ink);border-radius:var(--fgc-radius)}
+.fgc-plan__qty-btn:hover{background:rgba(212,175,106,.18)}
+.fgc-plan__qty-val{min-width:18px;text-align:center}
+/* FGC form controls — one look for inputs across the theme */
+.fgc-label{
+  display:block;margin:0 0 8px;text-align:left;
+  font:600 10px/1.4 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+}
+.fgc-input{
+  display:block;width:100%;box-sizing:border-box;
+  padding:13px 14px;background:transparent;color:var(--ink);
+  border:2px solid var(--rule);border-radius:var(--fgc-radius);
+  font:400 15px/1.4 var(--font-body);
+  transition:border-color .16s ease;
+}
+.fgc-input:focus{border-color:var(--obsidian);outline:none}
+.fgc-input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

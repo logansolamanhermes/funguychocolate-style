@@ -1,0 +1,9 @@
+/* The production brand layer, in the order layout/theme.liquid loads it.
+   Copied verbatim from the live theme's assets/ — see scripts/sync-brand.sh.
+   Do not edit these files here: edit them in the theme and re-sync. */
+@import "./brand/fgc-tokens.css";
+@import "./brand/fgc-sections.css";
+@import "./brand/fgc-components.css";
+@import "./brand/fgc-nav.css";
+@import "./brand/fgc-search.css";
+@import "./brand/fgc-cart.css";
